@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: discord-bot-update-tracker
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: DISCORD_BOT_TOKEN
+        scope: run
+        isRequired: true
